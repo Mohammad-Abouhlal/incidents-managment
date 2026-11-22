@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-application-schema
+      author: csvimport
+      dbms: oracle
+      changes:
+        - sqlFile:
+            path: db/changelog/001-application-oracle.sql
+            splitStatements: true
+            stripComments: true
+  - changeSet:
+      id: 002-spring-batch-schema
+      author: csvimport
+      dbms: oracle
+      changes:
+        - sqlFile:
+            path: org/springframework/batch/core/schema-oracle.sql
+            splitStatements: true
+            stripComments: true
