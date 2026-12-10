@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CsvFileUtils {
     public static final List<String> HEADERS = List.of("id", "personalNumber", "firstName", "lastName", "email",
-            "department", "salary", "dateOfJoining", "status", "address", "phoneNumber", "jobTitle", "birthDate");
+            "department", "salary", "dateOfJoining", "status", "address", "phoneNumber", "jobTitle", "birthDate", "language");
     private static final CSVFormat FORMAT = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true)
             .setIgnoreEmptyLines(true).setTrim(true).get();
 
@@ -85,8 +85,8 @@ public class CsvFileUtils {
             for (Employee employee : employees) {
                 printer.printRecord(employee.getId(), employee.getPersonalNumber(), employee.getFirstName(),
                         employee.getLastName(), employee.getEmail(), employee.getDepartment(), employee.getSalary(),
-                        employee.getDateOfJoining(), employee.getStatus(), employee.getAddress(),
-                        employee.getPhoneNumber(), employee.getJobTitle(), employee.getBirthDate());
+                        employee.getDateOfJoining(), employee.getStatusName(), employee.getAddress(),
+                        employee.getPhoneNumber(), employee.getJobTitle(), employee.getBirthDate(), employee.getLanguage());
             }
         }
         return writer.toString();
@@ -128,6 +128,7 @@ public class CsvFileUtils {
             if (columns.contains("phoneNumber")) employee.setPhoneNumber(text(record, "phoneNumber"));
             if (columns.contains("jobTitle")) employee.setJobTitle(text(record, "jobTitle"));
             if (columns.contains("birthDate")) employee.setBirthDate(date(record, "birthDate"));
+            if (columns.contains("language")) employee.setLanguage(text(record, "language"));
         } catch (RuntimeException e) {
             throw new IllegalArgumentException("Ungültige Daten in Zeile " + record.getRecordNumber() + ": " + e.getMessage(), e);
         }
@@ -148,5 +149,4 @@ public class CsvFileUtils {
         return value == null ? null : LocalDate.parse(value);
     }
 }
-
 
