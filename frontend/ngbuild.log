@@ -1,0 +1,12 @@
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mmain-GAU45EMJ.js[39m   [2m | [22m[2mmain[22m         [2m | [22m[36m394.25 kB[39m[2m | [22m               [36m99.60 kB[39m
+[32mstyles-EQRWVQ2T.css[39m[2m | [22m[2mstyles[22m       [2m | [22m [36m29.57 kB[39m[2m | [22m                [36m5.16 kB[39m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m423.82 kB[22m[2m | [22m              [1m104.76 kB[22m
+
+Application bundle generation complete. [4.376 seconds] - 2026-12-06T10:34:46.341Z
+
+Output location: C:\Projects\frontend-incident\incident\dist\incident
+

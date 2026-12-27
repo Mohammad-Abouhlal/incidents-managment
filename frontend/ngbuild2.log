@@ -1,0 +1,12 @@
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mmain-RWR33VNH.js[39m   [2m | [22m[2mmain[22m         [2m | [22m[36m408.06 kB[39m[2m | [22m              [36m103.06 kB[39m
+[32mstyles-FEZZJKRP.css[39m[2m | [22m[2mstyles[22m       [2m | [22m [36m42.17 kB[39m[2m | [22m                [36m6.57 kB[39m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m450.23 kB[22m[2m | [22m              [1m109.63 kB[22m
+
+Application bundle generation complete. [3.250 seconds] - 2026-12-06T11:24:35.585Z
+
+Output location: C:\Projects\frontend-incident\incident\dist\incident
+

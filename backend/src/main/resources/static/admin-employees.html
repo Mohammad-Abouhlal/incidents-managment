@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitarbeiterverwaltung</title>
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:#f4f6f8;color:#1f2937}
+header{background:#17324d;color:white;padding:16px 24px}.shell{max-width:1400px;margin:auto;padding:20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{padding:9px;border:1px solid #ccd4dc;border-radius:6px}.table-wrap{overflow:auto;background:white;border-radius:8px;box-shadow:0 2px 10px #0001}table{width:100%;border-collapse:collapse;min-width:950px}th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left}th{cursor:pointer;background:#eef3f7;white-space:nowrap}.actions button,button{padding:7px 10px;border:0;border-radius:5px;cursor:pointer}button.primary{background:#1769aa;color:white}.danger{background:#d84a4a;color:white}.pagination{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center}.modal.open{display:flex}.card{background:white;border-radius:8px;padding:20px;width:min(680px,92vw);max-height:90vh;overflow:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid label{display:flex;flex-direction:column;font-size:13px}.grid input,.grid select{padding:8px;margin-top:4px}.error{color:#b91c1c}.sort{color:#1769aa}
+</style>
+</head>
+<body>
+<header><h1>Mitarbeiterverwaltung</h1></header>
+<div class="shell">
+  <div class="toolbar">
+    <input id="search" placeholder="Name, Personalnummer, E-Mail oder Position suchen">
+    <select id="statusFilter"><option value="">Alle Status</option><option>ACTIVE</option><option>INACTIVE</option></select>
+    <input id="languageFilter" placeholder="Sprache filtern">
+    <button class="primary" onclick="openForm()">Neuer Mitarbeiter</button>
+  </div>
+  <div id="error" class="error"></div>
+  <div class="table-wrap"><table><thead><tr>
+    <th data-sort="id">ID</th><th data-sort="personalNumber">Personalnummer</th><th data-sort="lastName">Name</th><th data-sort="email">E-Mail</th><th data-sort="jobTitle">Position</th><th data-sort="status">Status</th><th data-sort="language">Sprache</th><th>Aktionen</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="pagination"><button onclick="changePage(-1)">Zurück</button><span id="pageInfo"></span><button onclick="changePage(1)">Weiter</button></div>
+</div>
+<div id="modal" class="modal"><div class="card"><h2 id="formTitle">Mitarbeiter</h2><form id="form"><div class="grid">
+<label>Personalnummer<input name="personalNumber" required></label><label>Vorname<input name="firstName"></label>
+<label>Nachname<input name="lastName"></label><label>E-Mail<input name="email" type="email"></label>
+<label>Position<input name="jobTitle"></label><label>Status<select name="status"><option>ACTIVE</option><option>INACTIVE</option></select></label>
+<label>Sprache<input name="language" list="languageList" placeholder="z. B. 444, Französisch"><datalist id="languageList"><option value="111, Arabisch"><option value="222, Englisch"><option value="Deutsch, 333"></datalist></label>
+<label>Telefon<input name="phoneNumber"></label><label>Adresse<input name="address"></label><label>Geburtsdatum<input name="birthDate" type="date"></label>
+<label>Eintrittsdatum<input name="dateOfJoining" type="date"></label><label>Gehalt<input name="salary" type="number" step="0.01"></label>
+</div><div style="margin-top:14px"><button type="submit" class="primary">Speichern</button> <button type="button" onclick="closeForm()">Abbrechen</button></div></form></div></div>
+<script>
+let page=0,size=20,sort='id,asc',editingId=null;
+const auth=()=>{const t=localStorage.getItem('accessToken')||localStorage.getItem('token')||localStorage.getItem('jwt');return t?{'Authorization':'Bearer '+t}:{}};
+async function load(){const p=new URLSearchParams({page,size,sort,search:document.querySelector('#search').value,status:document.querySelector('#statusFilter').value,language:document.querySelector('#languageFilter').value});const r=await fetch('/api/employees?'+p,{headers:auth()});if(!r.ok){document.querySelector('#error').textContent='Zugriff verweigert oder Fehler beim Laden.';return}const d=await r.json();document.querySelector('#error').textContent='';document.querySelector('#rows').innerHTML=d.content.map(e=>`<tr><td>${e.id}</td><td>${esc(e.personalNumber)}</td><td>${esc((e.firstName||'')+' '+(e.lastName||''))}</td><td>${esc(e.email)}</td><td>${esc(e.jobTitle)}</td><td>${e.status}</td><td>${esc(e.language)}</td><td><button class="primary" onclick="edit(${e.id})">Bearbeiten</button> <button class="danger" onclick="deactivate(${e.id})">Deaktivieren</button></td></tr>`).join('');document.querySelector('#pageInfo').textContent=`Seite ${d.number+1} von ${Math.max(d.totalPages,1)} (${d.totalElements} Mitarbeiter)`}
+function esc(v){return v==null?'':String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function changePage(n){page+=n;if(page<0)page=0;load()}
+function openForm(){editingId=null;document.querySelector('#form').reset();document.querySelector('#formTitle').textContent='Neuer Mitarbeiter';document.querySelector('#modal').classList.add('open')}
+async function edit(id){const r=await fetch('/api/employees/'+id,{headers:auth()});if(!r.ok)return;const e=await r.json();editingId=id;const f=document.querySelector('#form');for(const k of ['personalNumber','firstName','lastName','email','jobTitle','address','phoneNumber','birthDate','dateOfJoining','salary','status','language'])if(f.elements[k])f.elements[k].value=e[k]??'';document.querySelector('#formTitle').textContent='Mitarbeiter bearbeiten';document.querySelector('#modal').classList.add('open')}
+function closeForm(){document.querySelector('#modal').classList.remove('open')}
+document.querySelector('#form').addEventListener('submit',async ev=>{ev.preventDefault();
+const fd=new FormData(ev.target);const d=Object.fromEntries(fd.entries());d.salary=d.salary?Number(d.salary):null;const r=await fetch(editingId?'/api/employees/'+editingId:'/api/employees',{method:editingId?'PUT':'POST',headers:{...auth(),'Content-Type':'application/json'},body:JSON.stringify(d)});if(r.ok){closeForm();load()}else document.querySelector('#error').textContent=await r.text()});
+async function deactivate(id){if(confirm('Mitarbeiter deaktivieren?')){await fetch('/api/employees/'+id,{method:'DELETE',headers:auth()});load()}}
+let timer;document.querySelector('#search').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{page=0;load()},300)});document.querySelector('#statusFilter').onchange=()=>{page=0;load()};document.querySelector('#languageFilter').onchange=()=>{page=0;load()};document.querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{const field=th.dataset.sort;sort=sort===field+',asc'?field+',desc':field+',asc';page=0;load()});load();
+let languageTimer;document.querySelector('#languageFilter').addEventListener('input',()=>{clearTimeout(languageTimer);languageTimer=setTimeout(()=>{page=0;load()},300)});
+</script></body></html>

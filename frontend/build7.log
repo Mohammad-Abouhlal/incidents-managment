@@ -1,0 +1,12 @@
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mmain-6RBBPZLG.js[39m   [2m | [22m[2mmain[22m         [2m | [22m[36m412.42 kB[39m[2m | [22m              [36m104.05 kB[39m
+[32mstyles-ZA2EFTDK.css[39m[2m | [22m[2mstyles[22m       [2m | [22m [36m42.24 kB[39m[2m | [22m                [36m6.59 kB[39m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m454.66 kB[22m[2m | [22m              [1m110.64 kB[22m
+
+Application bundle generation complete. [2.518 seconds] - 2026-12-06T12:22:19.127Z
+
+Output location: C:\Projects\frontend-incident\incident\dist\incident
+

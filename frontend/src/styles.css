@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Aegis Claims – Designsystem
+   Marineblau (Vertrauen) + Champagner-Gold (Wertigkeit), hohe Kontraste (WCAG AA)
+------------------------------------------------------------------- */
+@theme {
+  /* "indigo" wird auf eine edle Marine-Skala umgelegt, damit alle Komponenten das Markenbild erhalten */
+  --color-indigo-50: #eef3fa;
+  --color-indigo-100: #dbe5f4;
+  --color-indigo-200: #bccdea;
+  --color-indigo-300: #92aedb;
+  --color-indigo-400: #6486c6;
+  --color-indigo-500: #3f64ae;
+  --color-indigo-600: #2c4f93;
+  --color-indigo-700: #1f3f78;
+  --color-indigo-800: #17305c;
+  --color-indigo-900: #102445;
+  --color-indigo-950: #0a1832;
+
+  --color-gold-300: #ecd593;
+  --color-gold-400: #dcb95f;
+  --color-gold-500: #c8a24a;
+  --color-gold-600: #9a7a2c;
+
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+}
+
+@layer base {
+  :root {
+    --shadow-soft: 0 1px 2px rgb(10 24 50 / 0.06), 0 8px 24px -12px rgb(10 24 50 / 0.18);
+    --shadow-lift: 0 2px 4px rgb(10 24 50 / 0.08), 0 18px 40px -16px rgb(10 24 50 / 0.35);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply text-slate-900 antialiased;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background:
+      radial-gradient(60rem 30rem at 100% -10%, rgb(200 162 74 / 0.1), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 110%, rgb(31 63 120 / 0.08), transparent 60%),
+      #f3f5f9;
+    background-attachment: fixed;
+  }
+  h1, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  /* Gut sichtbarer Tastaturfokus (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible { outline: 3px solid #9a7a2c; outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: #ecd593; color: #0a1832; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  /* Schaltflächen */
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition duration-150 hover:-translate-y-px hover:border-slate-400 hover:bg-slate-50 hover:shadow disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-indigo-900 bg-gradient-to-b from-indigo-700 to-indigo-900 text-white shadow-md hover:border-indigo-950 hover:from-indigo-800 hover:to-indigo-950 hover:bg-transparent; }
+  .btn-success { @apply border-emerald-800 bg-emerald-700 text-white hover:border-emerald-900 hover:bg-emerald-800; }
+  .btn-danger { @apply border-red-800 bg-red-700 text-white hover:border-red-900 hover:bg-red-800; }
+  .btn-sm { @apply min-h-9 rounded-lg px-3 py-1.5 text-sm; }
+  .btn-icon { @apply inline-flex size-10 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100; }
+
+  /* Formulare */
+  .field { @apply flex flex-col gap-1.5; }
+  .label { @apply text-sm font-semibold text-slate-800; }
+  .hint { @apply text-xs text-slate-600; }
+  .input { @apply min-h-11 w-full rounded-xl border border-slate-400 bg-white px-3.5 py-2 text-slate-900 placeholder:text-slate-500 focus:border-indigo-700 focus:ring-2 focus:ring-indigo-200; }
+
+  /* Flächen */
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-6; box-shadow: var(--shadow-soft); }
+  .card-title { @apply mb-4 text-base font-semibold text-slate-900; }
+  .card-title::after { content: ''; display: block; width: 2rem; height: 3px; margin-top: 0.4rem; border-radius: 2px; background: var(--color-gold-500); }
+
+  .table-wrap { @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white; box-shadow: var(--shadow-soft); }
+  .table { @apply w-full min-w-max text-left text-sm; }
+  .table thead { @apply bg-indigo-950 text-indigo-50; }
+  .table th { @apply px-4 py-3 font-semibold; }
+  .table td { @apply border-t border-slate-200 px-4 py-3 align-middle; }
+  .table tbody th { @apply border-t border-slate-200 text-slate-900; }
+  .table tbody tr { @apply transition-colors; }
+  .table tbody tr:nth-child(even) { background: #f8fafc; }
+  .table tbody tr:hover { background: #eef3fa; }
+
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+
+  /* Dialog */
+  .modal { @apply m-auto max-h-[calc(100vh-2rem)] w-[min(42rem,calc(100vw-2rem))] overflow-auto rounded-2xl border-0 p-0 backdrop:bg-indigo-950/60; box-shadow: var(--shadow-lift); }
+
+  /* Barrierefreiheit */
+  .skip-link { @apply absolute -top-16 left-4 z-50 rounded-lg bg-white px-4 py-2 font-semibold text-indigo-800 shadow focus:top-4; }
+  .sr-only-live { @apply sr-only; }
+
+  /* Auswahlkarten (Radio) */
+  .choice { @apply flex cursor-pointer flex-col gap-0.5 rounded-xl border border-slate-300 bg-white p-3.5 transition hover:border-indigo-400 hover:bg-indigo-50; }
+  .choice:has(input:focus-visible) { outline: 3px solid #9a7a2c; outline-offset: 2px; }
+  .choice-active { @apply border-indigo-800 bg-indigo-50; box-shadow: inset 4px 0 0 var(--color-gold-500); }
+
+  /* Datei-Ablage */
+  .dropzone { @apply flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-slate-400 bg-slate-50 px-6 py-10 text-center text-slate-700 transition; }
+  .dropzone-over { @apply border-indigo-700 bg-indigo-50; }
+
+  /* Seitenleiste */
+  .nav-link { @apply relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 font-medium text-indigo-100 transition hover:bg-white/10 hover:text-white; }
+  .nav-link-active { @apply bg-white/10 text-white; box-shadow: inset 3px 0 0 var(--color-gold-400); }
+  .brand-mark { background: linear-gradient(135deg, var(--color-gold-300), var(--color-gold-500)); @apply grid size-10 place-items-center rounded-xl text-indigo-950 shadow-lg; }
+}
+
